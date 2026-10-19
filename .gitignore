@@ -1,0 +1,40 @@
+# --- Python (Orchestrator) ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+*.db
+*.sqlite3
+
+# --- uv ---
+.uv/
+
+# --- Node / Vite / Tauri (Client) ---
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# --- Rust / Tauri src-tauri build output ---
+RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/target/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Editors / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+npm-debug.log*
