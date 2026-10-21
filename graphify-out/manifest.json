@@ -1,0 +1,164 @@
+{
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/.vscode/extensions.json": {
+    "mtime": 1792390667.082662,
+    "seen": 1792404676.47397,
+    "ast_hash": "d1846e92ceedfa6eb08a69cbb38c190a",
+    "semantic_hash": "d1846e92ceedfa6eb08a69cbb38c190a"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/package.json": {
+    "mtime": 1792390667.0846703,
+    "seen": 1792404676.4739742,
+    "ast_hash": "3e18795954e34ffee5389151174b3c39",
+    "semantic_hash": "3e18795954e34ffee5389151174b3c39"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/Cargo.toml": {
+    "mtime": 1792390667.0384636,
+    "seen": 1792404676.4739764,
+    "ast_hash": "a4ca0ea36d5b0b846987542d2f113400",
+    "semantic_hash": "a4ca0ea36d5b0b846987542d2f113400"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/build.rs": {
+    "mtime": 1792390667.0618248,
+    "seen": 1792404676.473977,
+    "ast_hash": "667702979da61fdc96948886b7cd7a33",
+    "semantic_hash": "667702979da61fdc96948886b7cd7a33"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/capabilities/default.json": {
+    "mtime": 1792390667.0618248,
+    "seen": 1792404676.473978,
+    "ast_hash": "903e3c84568adc62ad97ef9b8a4a1010",
+    "semantic_hash": "903e3c84568adc62ad97ef9b8a4a1010"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/src/lib.rs": {
+    "mtime": 1792390667.082662,
+    "seen": 1792404676.473979,
+    "ast_hash": "f034832a24611c3fb6af05591d37dd66",
+    "semantic_hash": "f034832a24611c3fb6af05591d37dd66"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/src/main.rs": {
+    "mtime": 1792390667.082662,
+    "seen": 1792404676.4739797,
+    "ast_hash": "8a0a80d231de2c05d8a672c96836fedf",
+    "semantic_hash": "8a0a80d231de2c05d8a672c96836fedf"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src-tauri/tauri.conf.json": {
+    "mtime": 1792390667.0384636,
+    "seen": 1792404676.4739802,
+    "ast_hash": "648671d099fb89042fd653f6d8f4cfdc",
+    "semantic_hash": "648671d099fb89042fd653f6d8f4cfdc"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src/App.tsx": {
+    "mtime": 1792390667.0866785,
+    "seen": 1792404676.473981,
+    "ast_hash": "00dfaa44eaf65c8c2133baa4b349d450",
+    "semantic_hash": "00dfaa44eaf65c8c2133baa4b349d450"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src/main.tsx": {
+    "mtime": 1792390667.0866785,
+    "seen": 1792404676.4739816,
+    "ast_hash": "ea7bebc824e5f67b3b9aef34cb4f9491",
+    "semantic_hash": "ea7bebc824e5f67b3b9aef34cb4f9491"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/src/vite-env.d.ts": {
+    "mtime": 1792390667.0866785,
+    "seen": 1792404676.473982,
+    "ast_hash": "8f68c27c3fc38817b2726b20e2d4f1ee",
+    "semantic_hash": "8f68c27c3fc38817b2726b20e2d4f1ee"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/tsconfig.json": {
+    "mtime": 1792390667.0866785,
+    "seen": 1792404676.4739833,
+    "ast_hash": "3665a98bc1420342958656f7b11e7a67",
+    "semantic_hash": "3665a98bc1420342958656f7b11e7a67"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/tsconfig.node.json": {
+    "mtime": 1792390667.0866785,
+    "seen": 1792404676.4739838,
+    "ast_hash": "281e378713152cccc7860c818db55849",
+    "semantic_hash": "281e378713152cccc7860c818db55849"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/vite.config.ts": {
+    "mtime": 1792390667.0886884,
+    "seen": 1792404676.4739845,
+    "ast_hash": "8a558e791627b4b61ad33e704bb809a8",
+    "semantic_hash": "8a558e791627b4b61ad33e704bb809a8"
+  },
+  ".claude/skills/gitnexus-cli/SKILL.md": {
+    "mtime": 1792403931.7169783,
+    "seen": 1792404676.4739852,
+    "ast_hash": "c40f5ed1d32a4f298484644deb023ba4",
+    "semantic_hash": "c40f5ed1d32a4f298484644deb023ba4"
+  },
+  ".claude/skills/gitnexus-debugging/SKILL.md": {
+    "mtime": 1792403931.7112918,
+    "seen": 1792404676.473986,
+    "ast_hash": "5a6e25eee809c31a0cc7071018b62aa8",
+    "semantic_hash": "5a6e25eee809c31a0cc7071018b62aa8"
+  },
+  ".claude/skills/gitnexus-exploring/SKILL.md": {
+    "mtime": 1792403931.7112918,
+    "seen": 1792404676.4739864,
+    "ast_hash": "d84b30f0d425f42c7278957bfe8c2498",
+    "semantic_hash": "d84b30f0d425f42c7278957bfe8c2498"
+  },
+  ".claude/skills/gitnexus-guide/SKILL.md": {
+    "mtime": 1792403931.7169783,
+    "seen": 1792404676.473987,
+    "ast_hash": "51eee64e023b05990b57ea22eac4957d",
+    "semantic_hash": "51eee64e023b05990b57ea22eac4957d"
+  },
+  ".claude/skills/gitnexus-impact-analysis/SKILL.md": {
+    "mtime": 1792403931.7112918,
+    "seen": 1792404676.4739876,
+    "ast_hash": "6bfe180855650916db5f0493990a3e4f",
+    "semantic_hash": "6bfe180855650916db5f0493990a3e4f"
+  },
+  ".claude/skills/gitnexus-refactoring/SKILL.md": {
+    "mtime": 1792403931.7156954,
+    "seen": 1792404676.473988,
+    "ast_hash": "7bd98a42fc96205ae57283575451a142",
+    "semantic_hash": "7bd98a42fc96205ae57283575451a142"
+  },
+  "AGENTS.md": {
+    "mtime": 1792403931.697402,
+    "seen": 1792404676.4739888,
+    "ast_hash": "fed4757f255c58ce8065335fb66be091",
+    "semantic_hash": "fed4757f255c58ce8065335fb66be091"
+  },
+  "ARCHITECTURE.md": {
+    "mtime": 1792403751.210869,
+    "seen": 1792404676.4739897,
+    "ast_hash": "9837d7a319901af6038471f65363ec2c",
+    "semantic_hash": "9837d7a319901af6038471f65363ec2c"
+  },
+  "CLAUDE.md": {
+    "mtime": 1792403931.697402,
+    "seen": 1792404676.473991,
+    "ast_hash": "1bb78f4c3d024087215e9bd242898c6a",
+    "semantic_hash": "1bb78f4c3d024087215e9bd242898c6a"
+  },
+  "CONTEXT.md": {
+    "mtime": 1792403720.8093407,
+    "seen": 1792404676.4739914,
+    "ast_hash": "2757ae1834480cca15b854b956847750",
+    "semantic_hash": "2757ae1834480cca15b854b956847750"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/README.md": {
+    "mtime": 1792390667.0846703,
+    "seen": 1792404676.473992,
+    "ast_hash": "070911911a8e1ac32796e78bff4a30c0",
+    "semantic_hash": "070911911a8e1ac32796e78bff4a30c0"
+  },
+  "RetrievalAugmentedGenerationClientServiceLayerMSC/index.html": {
+    "mtime": 1792390667.0846703,
+    "seen": 1792404676.4739926,
+    "ast_hash": "980adb7f3b362d9e0f299bece26cf44c",
+    "semantic_hash": "980adb7f3b362d9e0f299bece26cf44c"
+  },
+  "RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/CODING-RULES.md": {
+    "mtime": 1792403703.6971192,
+    "seen": 1792404676.4739935,
+    "ast_hash": "19acfc4c5bd4aec801be265daa98ac59",
+    "semantic_hash": "19acfc4c5bd4aec801be265daa98ac59"
+  }
+}

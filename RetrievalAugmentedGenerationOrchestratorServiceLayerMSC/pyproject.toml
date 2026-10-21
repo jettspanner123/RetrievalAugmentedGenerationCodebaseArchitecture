@@ -1,0 +1,58 @@
+[project]
+name = "retrieval-augmented-generation-orchestrator-service-layer-msc"
+version = "0.1.0"
+description = "RAG Orchestrator — FastAPI backend for the on-prem Retrieval Augmented Generation system"
+requires-python = ">=3.12"
+
+dependencies = [
+    # API framework
+    "fastapi==0.147.0",
+    # ASGI server
+    "uvicorn[standard]==0.34.0",
+    # Validation & serialization
+    "pydantic==2.14.1",
+    "pydantic-settings==2.14.1",
+    # ORM — SQLAlchemy 2.0 async
+    "sqlalchemy[asyncio]==2.1.5",
+    # PostgreSQL async driver (psycopg 3)
+    "psycopg[binary]==3.3.6",
+    # Process & system telemetry (used by HealthCheckService)
+    "psutil==7.2.2",
+    # Structured logging
+    "structlog==25.4.0",
+    "alembic>=1.20.0",
+    "pgvector>=0.5.1",
+    "python-multipart>=0.0.32",
+    "pypdf>=6.21.1",
+    "python-docx>=1.2.0",
+    "openpyxl>=3.1.5",
+    "python-pptx>=1.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.4.1",
+    "pytest-asyncio==1.0.0",
+    "httpx==0.28.1",
+    "ruff==0.11.13",
+    "pyright==1.1.401",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
