@@ -3,6 +3,7 @@ import { createRootRoute, createRoute, createRouter, RouterProvider, Outlet } fr
 import ApplicationRouteCON from '../Constants/ApplicationRouteCON';
 import ApplicationThemeUtility from '../Utilities/ApplicationThemeUtility';
 import KnowledgeAssistantScreenRoute from '../Routes/KnowledgeAssistantScreenRoute';
+import CustomTitleBarSharedComponent from '../Shared/Components/CustomTitleBarSharedComponent';
 
 // ==========================================
 // Root Route & Theme Shell
@@ -29,7 +30,17 @@ function RootLayout(): React.JSX.Element {
 
   return (
     <ApplicationThemeContext.Provider value={{ currentTheme, handleToggleTheme }}>
-      <Outlet />
+      <div className="fixed inset-0 flex flex-col bg-white dark:bg-[#0c0c0e]">
+        <CustomTitleBarSharedComponent title="RetreviaKentro" />
+        {/* The one screen below renders into this flex-1 region rather than
+            the raw viewport, so it never has to know the title bar exists -
+            see its own root element using `absolute inset-0` (relative to
+            this wrapper) instead of `fixed inset-0` (relative to the
+            viewport), which would otherwise draw underneath the title bar. */}
+        <div className="flex-1 relative overflow-hidden">
+          <Outlet />
+        </div>
+      </div>
     </ApplicationThemeContext.Provider>
   );
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "retrieval-augmented-generation-client-service-layer-msc",
+  "productName": "RetreviaKentro",
   "version": "0.1.0",
-  "identifier": "com.weplm.retrieval-autmented-generation-client-service-layer-msc",
+  "identifier": "com.weplm.retrieval-augmented-generation-client-service-layer-msc",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:1420",
@@ -12,9 +12,11 @@
   "app": {
     "windows": [
       {
-        "title": "retrieval-augmented-generation-client-service-layer-msc",
-        "width": 800,
-        "height": 600
+        "title": "RetreviaKentro",
+        "width": 1280,
+        "height": 800,
+        "center": true,
+        "decorations": false
       }
     ],
     "security": {
