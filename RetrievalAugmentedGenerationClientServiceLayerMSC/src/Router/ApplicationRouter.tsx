@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { createRootRoute, createRoute, createRouter, RouterProvider, Outlet } from '@tanstack/react-router';
+import { getCurrentWebview } from '@tauri-apps/api/webview';
 import ApplicationRouteCON from '../Constants/ApplicationRouteCON';
 import ApplicationThemeUtility from '../Utilities/ApplicationThemeUtility';
 import KnowledgeAssistantScreenRoute from '../Routes/KnowledgeAssistantScreenRoute';
 import CustomTitleBarSharedComponent from '../Shared/Components/CustomTitleBarSharedComponent';
+
+// 1.25 = 125% page zoom, applied once on startup - requires the
+// `core:webview:allow-set-webview-zoom` permission (not in
+// `core:webview:default`), see capabilities/default.json.
+const STARTUP_ZOOM_FACTOR = 1.25;
 
 // ==========================================
 // Root Route & Theme Shell
@@ -22,6 +28,10 @@ function RootLayout(): React.JSX.Element {
   useEffect(() => {
     ApplicationThemeUtility.current.applyTheme(currentTheme);
   }, [currentTheme]);
+
+  useEffect(() => {
+    getCurrentWebview().setZoom(STARTUP_ZOOM_FACTOR);
+  }, []);
 
   const handleToggleTheme = (): void => {
     const next = ApplicationThemeUtility.current.toggleTheme(currentTheme);
