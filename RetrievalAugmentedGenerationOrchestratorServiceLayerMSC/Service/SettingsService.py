@@ -28,7 +28,7 @@ class SettingsService(BaseSettings):
     # --- Database (PostgreSQL + pgvector via psycopg3 async) ---
 
     DATABASE_URL: str = (
-        "postgresql+psycopg://postgres:postgres@localhost:5432/retrieval_augmented_generation"
+        "postgresql+psycopg://postgres:postgres@localhost:5432/RetreviaKentroApplicationDatabase"
     )
     DATABASE_POOL_SIZE: int = 10
     DATABASE_MAX_OVERFLOW: int = 20
@@ -37,7 +37,7 @@ class SettingsService(BaseSettings):
     # --- Ollama (local inference) ---
 
     OLLAMA_BASE_URL: str = "http://localhost:11434"
-    GENERATION_MODEL: str = "qwen3:30b"
+    GENERATION_MODEL: str = "qwen2.5:3b"
     EMBEDDING_MODEL: str = "bge-m3"
     RERANKING_MODEL: str = "qllama/bge-reranker-v2-m3"
 

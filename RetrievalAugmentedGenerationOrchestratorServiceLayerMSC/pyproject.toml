@@ -27,13 +27,15 @@ dependencies = [
     "python-docx>=1.2.0",
     "openpyxl>=3.1.5",
     "python-pptx>=1.0.2",
+    # HTTP client for calling Ollama (DocumentIngestionService, KnowledgeBaseQueryService) —
+    # production dependency, not test-only; also reused by HTTPX's async test client.
+    "httpx==0.28.1",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest==8.4.1",
     "pytest-asyncio==1.0.0",
-    "httpx==0.28.1",
     "ruff==0.11.13",
     "pyright==1.1.401",
 ]
