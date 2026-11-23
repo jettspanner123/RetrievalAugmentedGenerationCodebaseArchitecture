@@ -9,6 +9,7 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from Features.DocumentIngestion.DocumentIngestionController import DocumentIngestionController
 from Features.HealthCheck.HealthCheckController import HealthCheckController
@@ -56,6 +57,18 @@ class Application:
             docs_url="/docs",
             redoc_url=None,
             lifespan=Lifespan,
+        )
+
+        # CORS — the Tauri Client's dev server runs on a different origin
+        # (localhost:1420) than this API (localhost:8000), so without this
+        # every fetch from the Client fails as a browser-level CORS error
+        # before it ever reaches a controller. Scoped to the dev origin only;
+        # revisit when a packaged (tauri://localhost) build needs API access.
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=["http://localhost:1420"],
+            allow_methods=["*"],
+            allow_headers=["*"],
         )
 
         # Wire controllers
