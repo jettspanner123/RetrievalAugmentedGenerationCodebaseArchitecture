@@ -1,6 +1,6 @@
 # Architecture
 
-See [`CONTEXT.md`](./CONTEXT.md) for the why. This document covers the how: services, data flow, storage, and the model tiering strategy.
+**RetreviaKentro.** See [`CONTEXT.md`](./CONTEXT.md) for the why. This document covers the how: services, data flow, storage, and the model tiering strategy.
 
 ## Services
 
@@ -106,9 +106,9 @@ Rationale: the local machine runs Ollama on CPU inference (no GPU acceleration d
 
 ## Database
 
-- Name: `retrieval_augmented_generation`
+- Name: `RetreviaKentroApplicationDatabase`
 - Engine: PostgreSQL + pgvector extension
-- Table naming: `RAG_{Name}TBL` (e.g. `RAG_DocumentsTBL`, `RAG_ChunksTBL`, `RAG_IngestionJobsTBL`) — see `CODING-RULES.md` §19.
+- Table naming: `RK_{Name}TBL` (e.g. `RK_DocumentsTBL`, `RK_ChunksTBL`, `RK_ConversationsTBL`, `RK_MessagesTBL`) — `RK` for **RetreviaKentro**, the product name. See `CODING-RULES.md` §19.
 - Schema managed exclusively through Alembic migrations.
 
 ## Multi-tenancy / white-labeling

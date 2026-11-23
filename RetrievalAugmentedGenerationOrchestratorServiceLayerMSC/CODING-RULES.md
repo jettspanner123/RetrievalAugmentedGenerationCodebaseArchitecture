@@ -86,7 +86,8 @@ The only recognized abbreviations are the following explicitly-approved applicat
 - `CPU` — Central Processing Unit
 - `RAM` — Random Access Memory
 - `GB` — Gigabyte
-- `RAG` — Retrieval Augmented Generation (this project's own name; also the database table-name prefix, see §19)
+- `RAG` — Retrieval Augmented Generation (the technique this project implements)
+- `RK` — RetreviaKentro, this project's product name; also the database table-name prefix, see §19
 - `LLM` — Large Language Model
 - `OCR` — Optical Character Recognition
 
@@ -641,10 +642,10 @@ Never log:
 - `AsyncSession` must never be Singleton (§6) — one per request.
 - User-controlled database input must be parameterized; always use SQLAlchemy's query construction, never raw string-interpolated SQL.
 - Do not expose database implementation details (table names, raw constraint errors) through API responses.
-- Every table must be explicitly named via `__tablename__` using the template `RAG_{Name}TBL`, where `{Name}` is the PascalCase, fully-spelled entity name (e.g. `RAG_DocumentsTBL`, `RAG_ChunksTBL`, `RAG_IngestionJobsTBL`). Never rely on SQLAlchemy's default class-name table naming.
+- Every table must be explicitly named via `__tablename__` using the template `RK_{Name}TBL`, where `{Name}` is the PascalCase, fully-spelled entity name (e.g. `RK_DocumentsTBL`, `RK_ChunksTBL`, `RK_ConversationsTBL`, `RK_MessagesTBL`). `RK` stands for **RetreviaKentro**, this project's product name. Never rely on SQLAlchemy's default class-name table naming.
 - Schema changes go through Alembic migrations — never hand-edit the database schema out of band.
 - Vector columns (pgvector) are defined via SQLAlchemy's `Vector` type from the `pgvector.sqlalchemy` integration, dimensioned to match the active embedding model's output (see `RetrievalAugmentedGenerationCodebaseArchitecture/ARCHITECTURE.md` for the current model's dimensionality).
-- The target database is named `retrieval_augmented_generation`.
+- The target database is named `RetreviaKentroApplicationDatabase`.
 
 ---
 

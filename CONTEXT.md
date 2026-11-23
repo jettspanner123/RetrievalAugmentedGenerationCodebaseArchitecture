@@ -2,7 +2,7 @@
 
 ## What this is
 
-A fully on-prem Retrieval Augmented Generation (RAG) system that answers questions over a company knowledge base. No external APIs are used anywhere in the pipeline — LLM generation, embeddings, reranking, the database, and (eventually) caching/messaging all run in-house, on hardware the company controls.
+**RetreviaKentro** — a fully on-prem Retrieval Augmented Generation (RAG) system that answers questions over a company knowledge base. No external APIs are used anywhere in the pipeline — LLM generation, embeddings, reranking, the database, and (eventually) caching/messaging all run in-house, on hardware the company controls.
 
 ## Who it's for
 
