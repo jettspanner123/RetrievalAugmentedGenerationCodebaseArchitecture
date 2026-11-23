@@ -14,9 +14,9 @@ We.PLM employees need to ask natural-language questions and get answers grounded
 
 ## Current phase
 
-This is a **fresh project, pre-code**. Nothing has been implemented yet beyond:
-- A default-scaffolded Tauri + React + TypeScript desktop client (`RetrievalAugmentedGenerationClientServiceLayerMSC`), which is **not being touched right now** — it exists for later use as a manual knowledge-base management and chat UI, and is currently just the Tauri template.
-- A FastAPI backend (`RetrievalAugmentedGenerationOrchestratorServiceLayerMSC`) that is about to be built out, governed by its own `CODING-RULES.md`.
+Early build, both services underway:
+- The FastAPI backend (`RetrievalAugmentedGenerationOrchestratorServiceLayerMSC`) has working HealthCheck, DocumentIngestion, and KnowledgeBaseQuery endpoints, governed by its own `CODING-RULES.md`.
+- The Tauri + React + TypeScript desktop client (`RetrievalAugmentedGenerationClientServiceLayerMSC`) now has one permanent screen — the RetreviaKentro chat UI — governed by its own `CODING-RULES.md`. It is **not yet wired to the Orchestrator** (its query service returns mock data); the document-upload/knowledge-base-management screen hasn't been built yet.
 
 There is no authentication at this stage, no multi-tenant isolation implemented yet (single pilot tenant: We.PLM), and no live data connectors — all content enters the system via manual upload.
 
@@ -43,7 +43,6 @@ All of the following are in scope for ingestion, uploaded manually through the f
 - No authentication/authorization.
 - No Kafka, no Redis/ARQ — deferred to a later phase once there's an actual need for async job decoupling or multi-service messaging.
 - No live SharePoint/email API integrations — manual upload only.
-- No changes to the Tauri Client — it stays exactly as scaffolded until its own build phase begins.
 - No public-facing deployment — this is an internal, on-prem tool.
 
 ## Related documents

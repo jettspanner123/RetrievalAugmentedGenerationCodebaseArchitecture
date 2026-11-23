@@ -6,15 +6,15 @@
 
 ```text
 RetrievalAugmentedGenerationCodebaseArchitecture/
-├── RetrievalAugmentedGenerationClientServiceLayerMSC/        # Tauri + React + TypeScript (untouched for now)
-└── RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/  # FastAPI backend (the only service being built right now)
+├── RetrievalAugmentedGenerationClientServiceLayerMSC/        # Tauri + React + TypeScript
+└── RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/  # FastAPI backend
 ```
 
 Two services, no more — there is deliberately **no separate AI/retrieval microservice**. All ingestion, retrieval, and generation logic lives inside the single FastAPI Orchestrator. A dedicated AI service layer (mirroring the pattern used in some sibling projects) can be split out later if/when the Orchestrator's RAG responsibilities outgrow a single service — not before.
 
 ### Client — `RetrievalAugmentedGenerationClientServiceLayerMSC`
 
-Default Tauri + React 19 + TypeScript + Vite scaffold, unmodified. Future role: manual document upload / knowledge-base management UI, and the chat interface for asking questions. Out of scope until explicitly picked up.
+Tauri + React 19 + TypeScript + Vite, governed by its own `CODING-RULES.md` (MSC pattern, ported from PLM Infrastructure Register's client architecture). Today it's a single permanent screen: **RetreviaKentro**, a full-screen knowledge-assistant chat UI (1:1 port of PLM's `ChatAssistantSharedComponent`, reskinned — see `Features/KnowledgeAssistant/KnowledgeAssistantScreenController.tsx`'s own provenance note). It is **not yet wired to the Orchestrator** — `Services/KnowledgeBaseQueryService.ts` returns mock data, clearly marked, pending a future round. The document-upload/knowledge-base-management screen described below is not built yet (its sidebar entry point is a placeholder button).
 
 ### Orchestrator — `RetrievalAugmentedGenerationOrchestratorServiceLayerMSC`
 
@@ -96,11 +96,11 @@ Models are **environment-driven configuration**, not hardcoded — selected via 
 
 | Role | Local / testing profile (this laptop) | Production profile (future server) |
 |---|---|---|
-| Generation (LLM) | `qwen3:30b` | `llama3.3:70b` |
+| Generation (LLM) | `qwen2.5:3b` | `llama3.3:70b` |
 | Embedding | `bge-m3` | *TBD — pick a larger/stronger embedder once the production server exists* |
 | Reranking | `qllama/bge-reranker-v2-m3` | *TBD — pick a stronger reranker alongside the embedder decision above* |
 
-Rationale: the local machine runs Ollama on CPU inference (no GPU acceleration detected), so the testing profile intentionally uses smaller/already-installed models (`qwen3:30b` is a mixture-of-experts model, CPU-friendlier than its parameter count suggests; `bge-m3` + its matching reranker were already pulled locally). The production profile is free to use larger, more capable models once real server hardware is available — that choice is explicitly deferred rather than guessed at now.
+Rationale: the local machine runs Ollama on CPU inference (no GPU acceleration detected), so the testing profile intentionally uses a small, already-installed model (`qwen2.5:3b`, 3B parameters — chosen explicitly over the earlier `qwen3:30b` plan for this "basics first" round, see `specs/001-local-chatbot-history/research.md`; `bge-m3` + its matching reranker were also already pulled locally). The production profile is free to use larger, more capable models once real server hardware is available — that choice is explicitly deferred rather than guessed at now.
 
 **Important**: the vector column dimensionality in PostgreSQL (`pgvector`) must match whichever embedding model is active. Changing the embedding model between profiles means either maintaining separate schemas/dimensions per environment, or re-embedding the corpus — this needs to be decided when the production embedder is actually chosen, not before.
 
@@ -120,5 +120,6 @@ Single tenant today (We.PLM). The architecture should keep tenant-specific value
 - Authentication/authorization.
 - Kafka, Redis, ARQ.
 - Live SharePoint/email connectors (manual upload only).
-- Any change to the Tauri Client.
 - Multi-tenant data isolation.
+- Wiring the Client to the real Orchestrator endpoints (still mock data).
+- The document-upload/knowledge-base-management screen.

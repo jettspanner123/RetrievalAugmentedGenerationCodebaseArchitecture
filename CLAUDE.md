@@ -2,10 +2,12 @@
 
 Read [`CONTEXT.md`](./CONTEXT.md) and [`ARCHITECTURE.md`](./ARCHITECTURE.md) first, then [`AGENTS.md`](./AGENTS.md) for full operating instructions — everything there applies to Claude Code in this repo. This file is the Claude-specific entry point; it doesn't repeat what's already said there.
 
-This repo currently holds one *ruled* project and one *unruled* one:
+This repo holds two ruled projects, each with its own `CODING-RULES.md`:
 
 - `RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/` (backend, FastAPI/Python) → read `RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/CODING-RULES.md` in full before writing or editing anything there.
-- `RetrievalAugmentedGenerationClientServiceLayerMSC/` (frontend, Tauri/React/TypeScript) → **do not modify** unless a task explicitly scopes work here. It has no coding rules yet because it isn't being built yet.
+- `RetrievalAugmentedGenerationClientServiceLayerMSC/` (frontend, Tauri/React/TypeScript) → read `RetrievalAugmentedGenerationClientServiceLayerMSC/CODING-RULES.md` in full before writing or editing anything there.
+
+Each file's rules govern only its own folder.
 
 ## Conflicts and ambiguity: always ask the user
 

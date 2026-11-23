@@ -11,6 +11,7 @@ RetrievalAugmentedGenerationCodebaseArchitecture/
 ├── AGENTS.md                                                  (this file)
 ├── CLAUDE.md
 ├── RetrievalAugmentedGenerationClientServiceLayerMSC/         (Tauri + React + TypeScript)
+│   └── CODING-RULES.md                                        (binding rules for this folder only)
 └── RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/   (FastAPI / Python)
     └── CODING-RULES.md                                        (binding rules for this folder only)
 ```
@@ -19,7 +20,7 @@ RetrievalAugmentedGenerationCodebaseArchitecture/
 
 1. Identify which service the task belongs to.
 2. If it's the Orchestrator: read the **entire** `RetrievalAugmentedGenerationOrchestratorServiceLayerMSC/CODING-RULES.md` file first — not a summary, the whole thing — and follow it exactly. It governs naming, file layout, typing, the Singleton/Assertion/Validator patterns, the `APIResponse` envelope, routing, database conventions, and more.
-3. If it's the Client: **do not make changes** unless the task explicitly scopes work there. It is currently an untouched default Tauri scaffold and has no coding rules of its own yet — that's deliberate, not an oversight.
+3. If it's the Client: read the **entire** `RetrievalAugmentedGenerationClientServiceLayerMSC/CODING-RULES.md` file first and follow it exactly. It governs the MSC (Model-Service-Controller) layering, `*Service.ts`/`*Utility.ts`/`*CON.ts` singleton-class conventions, naming suffixes, and the TanStack Query hub pattern.
 
 ## Conflicts and ambiguity: always ask the user
 
