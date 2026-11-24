@@ -4,8 +4,10 @@ import { Bot, Send, Trash2, RotateCcw, Loader2, Plus, Search, BookOpen, Settings
 import TanstackQueryClientService from '../../Services/TanstackQueryClientService';
 import MarkdownMessageSharedComponent from '../../Shared/Components/MarkdownMessageSharedComponent';
 import ThemeToggleSharedComponent from '../../Shared/Components/ThemeToggleSharedComponent';
+import KnowledgeBaseManagerStaticComponent from './Components/KnowledgeBaseManagerStaticComponent';
 import { ApplicationThemeContext } from '../../Router/ApplicationRouter';
 import type ChatCitationInterfaceModel from '../../Models/ChatCitationInterfaceModel';
+import KnowledgeAssistantViewModeEnumModel from '../../Models/KnowledgeAssistantViewModeEnumModel';
 import dancingAIAgentAnimation from '../../Assets/DancingAIAgentAnimation.webm?url';
 import dancingAIAgentMascotAnimation from '../../Assets/DancingAIAgentMascotAnimation.webm?url';
 
@@ -44,6 +46,9 @@ export default function KnowledgeAssistantScreenController(): React.JSX.Element 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [sidebarSearchQuery, setSidebarSearchQuery] = useState<string>('');
+  const [viewMode, setViewMode] = useState<KnowledgeAssistantViewModeEnumModel>(
+    KnowledgeAssistantViewModeEnumModel.Chat
+  );
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
@@ -233,11 +238,20 @@ export default function KnowledgeAssistantScreenController(): React.JSX.Element 
               className="w-full pl-9 pr-3 py-2 rounded-xl bg-white dark:bg-zinc-900 hairline-border text-xs text-slate-700 dark:text-zinc-300 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#0C2086] dark:focus:ring-blue-400"
             />
           </div>
-          {/* Placeholder - no document-upload/knowledge-base-management
-              screen exists in this app yet (a future round's work) to open. */}
           <button
             type="button"
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100/60 dark:bg-zinc-800/40 text-slate-600 dark:text-zinc-400 text-xs font-semibold hover:bg-slate-200/60 dark:hover:bg-zinc-700/50 transition-colors cursor-pointer"
+            onClick={() =>
+              setViewMode((previous) =>
+                previous === KnowledgeAssistantViewModeEnumModel.Chat
+                  ? KnowledgeAssistantViewModeEnumModel.KnowledgeBase
+                  : KnowledgeAssistantViewModeEnumModel.Chat
+              )
+            }
+            className={`w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+              viewMode === KnowledgeAssistantViewModeEnumModel.KnowledgeBase
+                ? 'bg-[#0C2086] text-white hover:bg-[#081765]'
+                : 'bg-slate-100/60 dark:bg-zinc-800/40 text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-700/50'
+            }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
             Knowledge Base
@@ -287,7 +301,7 @@ export default function KnowledgeAssistantScreenController(): React.JSX.Element 
 
       {/* Header actions: Clear chat + Theme toggle. */}
       <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
-        {messages.length > 0 && (
+        {viewMode === KnowledgeAssistantViewModeEnumModel.Chat && messages.length > 0 && (
           <button
             type="button"
             onClick={handleClearChat}
@@ -301,8 +315,13 @@ export default function KnowledgeAssistantScreenController(): React.JSX.Element 
         <ThemeToggleSharedComponent currentTheme={currentTheme} onToggle={handleToggleTheme} />
       </div>
 
+      {viewMode === KnowledgeAssistantViewModeEnumModel.KnowledgeBase && (
+        <KnowledgeBaseManagerStaticComponent />
+      )}
+
       {/* Messages */}
       <div
+        hidden={viewMode !== KnowledgeAssistantViewModeEnumModel.Chat}
         style={{ paddingBottom: inputBarHeight + 16, paddingLeft: 344 }}
         className="flex-1 overflow-y-auto pr-6 pt-14 transition-[padding] duration-300 ease-in-out"
       >
@@ -453,6 +472,7 @@ export default function KnowledgeAssistantScreenController(): React.JSX.Element 
       {/* Floating input bar. */}
       <div
         ref={inputBarRef}
+        hidden={viewMode !== KnowledgeAssistantViewModeEnumModel.Chat}
         style={{ left: 320 }}
         className="absolute bottom-0 right-0 px-6 pb-6 pt-2 pointer-events-none z-[6]"
       >
