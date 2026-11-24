@@ -22,6 +22,7 @@ class ApplicationRouteFactory:
         CONTROLLER_URL: str = "/Api/V1/DocumentIngestion"
         UPLOAD_DOCUMENT: str = "/Api/V1/DocumentIngestion/UploadDocument"
         GET_DOCUMENTS: str = "/Api/V1/DocumentIngestion/GetDocuments"
+        UPLOAD_DOCUMENTS_BATCH_STREAM: str = "/Api/V1/DocumentIngestion/UploadDocumentsBatchStream"
 
     class KnowledgeBaseQueryRoutes:
         CONTROLLER_URL: str = "/Api/V1/KnowledgeBaseQuery"

@@ -79,6 +79,17 @@ class DocumentIngestionAssertion:
                 [f"File size ({file.size} bytes) exceeds maximum allowed limit of {maxMb}MB."]
             )
 
+    def AssertAtLeastOneFile(self, files: list[UploadFile] | None) -> None:
+        """
+        Assert that a batch upload request includes at least one file.
+
+        Raises ``ValidationException`` if validation fails per §10 CODING-RULES.md.
+        """
+        if not files:
+            raise ValidationException(
+                ["At least one file must be uploaded via multipart form-data."]
+            )
+
     def AssertFileBytes(self, fileBytes: bytes) -> None:
         """
         Assert that read file bytes are non-empty and within allowable size limits.
