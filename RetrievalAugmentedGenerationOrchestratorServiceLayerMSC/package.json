@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "python ../RunnerScriptsNMSC/OrchestratorRunner.py --action=dev",
+    "start": "python ../RunnerScriptsNMSC/OrchestratorRunner.py --action=dev",
     "build": "python ../RunnerScriptsNMSC/OrchestratorRunner.py --action=build",
     "lint": "python ../RunnerScriptsNMSC/OrchestratorRunner.py --action=lint",
     "clean": "python ../RunnerScriptsNMSC/OrchestratorRunner.py --action=clean"
